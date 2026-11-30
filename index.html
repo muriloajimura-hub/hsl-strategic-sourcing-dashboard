@@ -6968,16 +6968,16 @@ function buildFilters(){
 }
 function render(){
   var M=months(),L=inis();
-  var tA=0,tF=0,tFc=0,tFe=0,am={},fi={},fc={},fe={};
+  var tA=0,tF=0,tFc=0,tFe=0,tAc=0,am={},fi={},fc={},fe={};
   M.forEach(function(m){am[m]=0;fi[m]=0;fc[m]=0;fe[m]=0;});
-  L.forEach(function(i){M.forEach(function(m){var a=i.am[m]||0,f=fiv(i,m);am[m]+=a;fi[m]+=f;tA+=a;tF+=f;if(isConf(i,m)){tFc+=f;fc[m]+=f;}else{tFe+=f;fe[m]+=f;}});});
+  L.forEach(function(i){M.forEach(function(m){var a=i.am[m]||0,f=fiv(i,m);am[m]+=a;fi[m]+=f;tA+=a;tF+=f;if(isConf(i,m)){tFc+=f;tAc+=a;fc[m]+=f;}else{tFe+=f;fe[m]+=f;}});});
   var d=tF-tA,pct=tA?d/tA*100:0;
   var nmAllL=L.filter(function(i){return !i.med;}),nm=nmAllL.filter(function(i){return i.sfin!=='Bloqueado';}),bl=nmAllL.filter(function(i){return i.sfin==='Bloqueado';}),nmA=0,blA=0;nm.forEach(function(i){M.forEach(function(m){nmA+=i.am[m]||0;});});bl.forEach(function(i){M.forEach(function(m){blA+=i.am[m]||0;});});
   var per=M.length?(ml(M[0])+' a '+ml(M[M.length-1])):'sem meses no filtro';
   var dMed=d+nmA+blA;
   $('fx-kpis').innerHTML=
    '<div class="fx-k" style="--c:#0057B8"><div class="l">Estimado A&amp;M</div><div class="v">'+fm(tA)+'</div><div class="s">'+L.length+' iniciativa'+(L.length===1?'':'s')+' · '+per+'</div></div>'+
-   '<div class="fx-k fin-only" style="--c:#00A9E0"><div class="l">Validado Financeiro</div><div class="v">'+fm(tF)+'</div><div class="s">Confirmado <b>'+fm(tFc)+'</b>'+(S.pf==='conf'?'':' · Esperado <b>'+fm(tFe)+'</b>')+'</div></div>'+
+   '<div class="fx-k fin-only" style="--c:#00A9E0"><div class="l">Validado Financeiro</div><div class="v">'+fm(tF)+'</div><div class="s">Confirmado <b>'+fm(tFc)+'</b>'+(S.pf==='conf'?'':' · Esperado <b>'+fm(tFe)+'</b>')+'</div>'+'<div class="fx-dd"><div class="r"><span>A&amp;M estimou p/ o mesmo recorte já validado</span><b>'+fm(tAc)+'</b></div>'+'<div class="r"><span>Confirmado vs. A&amp;M nesse recorte</span><b class="'+((tFc-tAc)<-0.5?'fx-neg':((tFc-tAc)>0.5?'fx-pos':''))+'">'+fsign(tFc-tAc)+'</b></div>'+'<div class="n">Só iniciativas 100% validadas (todos os meses) + meses até '+ml(CONF)+' das demais iniciativas — o recorte que o financeiro já confirmou.</div></div>'+'</div>'+
    '<div class="fx-k fin-only" style="--c:'+(d<0?'#B01E2E':'#0F7A5A')+'"><div class="l">Diferença (Validado Financeiro − A&amp;M)</div><div class="v '+(d<-0.5?'fx-neg':(d>0.5?'fx-pos':''))+'">'+fsign(d)+'</div><div class="s">'+(tA?(pct>0?'+':'')+pct.toFixed(1).replace('.',',')+'% sobre o estimado':'—')+'</div>'+
    '<div class="fx-dd"><div class="r"><span>Iniciativas já medidas</span><b class="'+(dMed<-0.5?'fx-neg':(dMed>0.5?'fx-pos':''))+'">'+fsign(dMed)+'</b></div>'+
    '<div class="r"><span>Sem medição do Financeiro · '+nm.length+' iniciativa'+(nm.length===1?'':'s')+'</span><b class="'+(nmA>0.5?'fx-neg':'')+'">'+fsign(-nmA)+'</b></div>'+
